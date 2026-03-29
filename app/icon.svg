@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GORA icon">
+  <rect width="128" height="128" rx="28" fill="#f5f6f7"/>
+  <text x="24" y="78" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#006574">G</text>
+  <circle cx="93" cy="44" r="8" fill="#af2042"/>
+  <path d="M33 92c12-16 28-16 40 0 12 16 25 16 39 0" fill="none" stroke="#af2042" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 12"/>
+</svg>

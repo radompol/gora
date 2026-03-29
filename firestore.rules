@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function consentFieldsValid() {
+      return request.resource.data.termsAccepted is bool
+        && request.resource.data.privacyAccepted is bool
+        && request.resource.data.versionTag is string;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /user_consents/{uid} {
+      allow read, write: if isOwner(uid) && consentFieldsValid();
+    }
+
+    match /user_preferences/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /user_verifications/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid);
+      allow update, delete: if false;
+    }
+
+    match /saved_itineraries/{itineraryId} {
+      allow read, update, delete: if isOwner(resource.data.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.selectedDays >= 1
+        && request.resource.data.transportMode in ['RENT', 'HIRE']
+        && request.resource.data.selectedAccommodationIds is list;
+    }
+
+    match /provinces/{docId} {
+      allow read: if true;
+    }
+
+    match /spots/{docId} {
+      allow read: if true;
+    }
+
+    match /cluster_spots/{docId} {
+      allow read: if true;
+    }
+
+    match /food_spots/{docId} {
+      allow read: if true;
+    }
+
+    match /loop_routes/{docId} {
+      allow read: if true;
+    }
+
+    match /loop_route_stops/{loopId}/stops/{stopId} {
+      allow read: if true;
+    }
+
+    match /ads_msmes/{docId} {
+      allow read: if true;
+    }
+
+    match /transport_partners/{docId} {
+      allow read: if true;
+    }
+
+    match /accommodation_cache/{docId} {
+      allow read: if true;
+    }
+
+    match /search_indexes/{docId} {
+      allow read: if true;
+    }
+  }
+}
